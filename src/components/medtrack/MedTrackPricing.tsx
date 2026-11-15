@@ -19,7 +19,7 @@ const plans = [
     ctaText: 'Get Started Free',
     ctaStyle: 'bg-slate-100 hover:bg-slate-200 text-slate-900 border border-slate-300',
     features: [
-      '1 Manufacturing Plant / Warehouse',
+      '1 Workshop / Single-Facility Setup',
       'Up to 3 Active User Accounts',
       'Basic Raw Material & FG Stock Tracking',
       'Single-Level Bill of Materials (BOM)',
@@ -52,7 +52,7 @@ const plans = [
     ctaText: 'Start 14-Day Free Trial',
     ctaStyle: 'bg-blue-600 hover:bg-blue-700 text-white shadow-md shadow-blue-500/25',
     features: [
-      '1 Manufacturing Plant + 2 Sub-Locations',
+      '1 Manufacturing Plant + On-Site Storage Bays',
       'Up to 10 Active User Accounts',
       'Multi-Level Versioned BOMs (v1, v2...)',
       'Full Linear Work Order State Machine',
@@ -85,7 +85,7 @@ const plans = [
     ctaStyle:
       'bg-gradient-to-r from-blue-600 via-indigo-600 to-cyan-500 hover:from-blue-700 hover:to-cyan-600 text-white shadow-lg shadow-blue-500/30 font-bold',
     features: [
-      'Up to 3 Manufacturing Plants & Central Warehouses',
+      'Up to 3 Manufacturing Plants (with Inter-Plant Stock Transfers)',
       'Up to 50 Active Users across all 13 Roles',
       'Automated Material Requirements Planning (MRP)',
       'Subcontracting & 3-Way Yield Accounting',
@@ -115,7 +115,7 @@ const plans = [
     ctaText: 'Speak to Enterprise Sales',
     ctaStyle: 'bg-slate-900 hover:bg-black text-white shadow-md',
     features: [
-      'Unlimited Manufacturing Plants & Warehouses',
+      'Unlimited Plants, Warehouses & Multi-State GST Entities',
       'Unlimited Users across all 13 RBAC Roles',
       'Custom ERP/SAP/Tally/PLC Machine Integrations',
       'Dedicated Cloud Database or On-Premise VPC Option',
