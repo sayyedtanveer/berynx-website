@@ -20,31 +20,43 @@ const industries = [
 
 export default function Industries() {
   return (
-    <SectionWrapper id="industries" className="py-24 px-4 sm:px-6 lg:px-8" style={{ background: '#080808' }}>
+    <SectionWrapper
+      id="industries"
+      className="py-24 px-4 sm:px-6 lg:px-8"
+      style={{ background: 'var(--surface-base)' }}
+    >
       <div className="max-w-7xl mx-auto">
-        <SectionHeader tag="Industries" title="Industries We " highlight="Serve" subtitle="Deep domain expertise across key verticals, delivering tailored technology solutions that address industry-specific challenges." />
-
+        <SectionHeader
+          tag="Industries"
+          title="Industries We "
+          highlight="Serve"
+          subtitle="Deep domain expertise across key verticals, delivering tailored technology solutions that address industry-specific challenges."
+        />
         <div className="grid sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5">
           {industries.map((industry, i) => (
             <motion.div
               key={industry.title}
-              initial={{ opacity: 0, y: 30 }}
+              initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
-              transition={{ duration: 0.5, delay: i * 0.06 }}
-              className="rounded-2xl p-6 hover:-translate-y-1 transition-all duration-300 group cursor-default"
-              style={{ background: 'rgba(201,168,76,0.03)', border: '1px solid rgba(201,168,76,0.08)' }}
-              onMouseEnter={(e) => { (e.currentTarget as HTMLDivElement).style.borderColor = 'rgba(201,168,76,0.22)'; (e.currentTarget as HTMLDivElement).style.boxShadow = '0 8px 32px rgba(201,168,76,0.07)'; }}
-              onMouseLeave={(e) => { (e.currentTarget as HTMLDivElement).style.borderColor = 'rgba(201,168,76,0.08)'; (e.currentTarget as HTMLDivElement).style.boxShadow = 'none'; }}
+              transition={{ duration: 0.45, delay: i * 0.045, ease: [0.22, 1, 0.36, 1] }}
+              className="rounded-2xl p-6 glass-card glass-card-hover group cursor-default"
+              style={{
+                background: 'rgba(255,255,255,0.65)',
+                border: '1px solid rgba(23,107,82,0.10)',
+              }}
             >
               <div
-                className="w-12 h-12 rounded-xl flex items-center justify-center mb-4 group-hover:scale-110 transition-transform duration-300"
-                style={{ background: 'rgba(201,168,76,0.1)', border: '1px solid rgba(201,168,76,0.18)' }}
+                className="w-11 h-11 rounded-xl flex items-center justify-center mb-4 transition-transform duration-300 group-hover:scale-105"
+                style={{
+                  background: 'rgba(23,107,82,0.08)',
+                  border: '1px solid rgba(23,107,82,0.18)',
+                }}
               >
-                <industry.icon className="w-6 h-6" style={{ color: '#c9a84c' }} />
+                <industry.icon className="w-5 h-5" style={{ color: 'var(--emerald)' }} />
               </div>
-              <h3 className="text-base font-bold text-white mb-2">{industry.title}</h3>
-              <p className="text-sm text-[#6b5c40] leading-relaxed">{industry.desc}</p>
+              <h3 className="text-sm font-semibold mb-1.5" style={{ color: 'var(--deep-forest)' }}>{industry.title}</h3>
+              <p className="text-xs leading-relaxed" style={{ color: 'var(--text-secondary)' }}>{industry.desc}</p>
             </motion.div>
           ))}
         </div>

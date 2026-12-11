@@ -12,7 +12,7 @@ import Footer from '@/components/Footer';
 
 export default function Home() {
   return (
-    <main className="min-h-screen bg-[#050510]">
+    <main className="min-h-screen" style={{ background: 'var(--surface-base)' }}>
       <Navbar />
       <Hero />
       <About />

@@ -1,6 +1,6 @@
 'use client';
 import { motion } from 'framer-motion';
-import { Brain, Layers, Cog, Headphones, CheckCircle2, ArrowRight } from 'lucide-react';
+import { Brain, Layers, Cog, Headphones, ArrowRight } from 'lucide-react';
 import SectionWrapper from './SectionWrapper';
 import SectionHeader from './SectionHeader';
 
@@ -41,48 +41,75 @@ const caseStudies = [
 
 export default function CaseStudies() {
   return (
-    <SectionWrapper id="case-studies" className="py-24 px-4 sm:px-6 lg:px-8" style={{ background: '#0a0a08' }}>
+    <SectionWrapper
+      id="case-studies"
+      className="py-24 px-4 sm:px-6 lg:px-8"
+      style={{ background: 'var(--surface-01)' }}
+    >
       <div className="max-w-7xl mx-auto">
-        <SectionHeader tag="Case Studies" title="Proven Impact, Real " highlight="Results" subtitle="Explore how we've helped enterprises overcome complex challenges and achieve transformative outcomes." />
-
+        <SectionHeader
+          tag="Case Studies"
+          title="Proven Impact, Real "
+          highlight="Results"
+          subtitle="Explore how we've helped enterprises overcome complex challenges and achieve transformative outcomes."
+        />
         <div className="grid lg:grid-cols-2 gap-6">
           {caseStudies.map((cs, i) => (
             <motion.div
               key={cs.title}
-              initial={{ opacity: 0, y: 30 }}
+              initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
-              transition={{ duration: 0.6, delay: i * 0.1 }}
-              className="rounded-2xl p-8 hover:-translate-y-1 transition-all duration-300"
-              style={{ background: 'rgba(201,168,76,0.03)', border: '1px solid rgba(201,168,76,0.08)' }}
-              onMouseEnter={(e) => { (e.currentTarget as HTMLDivElement).style.borderColor = 'rgba(201,168,76,0.2)'; (e.currentTarget as HTMLDivElement).style.boxShadow = '0 8px 32px rgba(201,168,76,0.07)'; }}
-              onMouseLeave={(e) => { (e.currentTarget as HTMLDivElement).style.borderColor = 'rgba(201,168,76,0.08)'; (e.currentTarget as HTMLDivElement).style.boxShadow = 'none'; }}
+              transition={{ duration: 0.5, delay: i * 0.09, ease: [0.22, 1, 0.36, 1] }}
+              className="rounded-2xl p-8 glass-card glass-card-hover"
+              style={{
+                background: 'rgba(255,255,255,0.68)',
+                border: '1px solid rgba(23,107,82,0.10)',
+              }}
             >
               <div className="flex items-start gap-4 mb-6">
-                <div className="w-12 h-12 rounded-xl flex items-center justify-center flex-shrink-0" style={{ background: 'linear-gradient(135deg, #c9a84c, #8b6914)', boxShadow: '0 4px 16px rgba(201,168,76,0.2)' }}>
-                  <cs.icon className="w-6 h-6 text-black" />
+                <div
+                  className="w-11 h-11 rounded-xl flex items-center justify-center flex-shrink-0"
+                  style={{
+                    background: 'rgba(23,107,82,0.10)',
+                    border: '1px solid rgba(23,107,82,0.22)',
+                  }}
+                >
+                  <cs.icon className="w-5 h-5" style={{ color: 'var(--emerald)' }} />
                 </div>
                 <div>
-                  <span className="text-xs font-semibold uppercase tracking-wider" style={{ color: '#c9a84c' }}>{cs.tag}</span>
-                  <h3 className="text-lg font-bold text-white mt-1">{cs.title}</h3>
+                  <span
+                    className="text-[10px] font-bold uppercase tracking-widest px-2 py-0.5 rounded-full"
+                    style={{
+                      background: 'rgba(23,107,82,0.08)',
+                      color: 'var(--emerald)',
+                      border: '1px solid rgba(23,107,82,0.18)',
+                    }}
+                  >
+                    {cs.tag}
+                  </span>
+                  <h3 className="text-base font-bold mt-1.5" style={{ color: 'var(--deep-forest)' }}>{cs.title}</h3>
                 </div>
               </div>
 
               <div className="space-y-4">
                 <div>
-                  <p className="text-xs font-semibold uppercase tracking-wider mb-1" style={{ color: '#4a3d28' }}>Challenge</p>
-                  <p className="text-sm text-[#6b5c40] leading-relaxed">{cs.challenge}</p>
+                  <p className="text-[10px] font-bold uppercase tracking-widest mb-1" style={{ color: 'var(--text-muted)' }}>Challenge</p>
+                  <p className="text-sm leading-relaxed" style={{ color: 'var(--text-secondary)' }}>{cs.challenge}</p>
                 </div>
                 <div>
-                  <p className="text-xs font-semibold uppercase tracking-wider mb-1" style={{ color: '#4a3d28' }}>Solution</p>
-                  <p className="text-sm text-[#6b5c40] leading-relaxed">{cs.solution}</p>
+                  <p className="text-[10px] font-bold uppercase tracking-widest mb-1" style={{ color: 'var(--text-muted)' }}>Solution</p>
+                  <p className="text-sm leading-relaxed" style={{ color: 'var(--text-secondary)' }}>{cs.solution}</p>
                 </div>
                 <div>
-                  <p className="text-xs font-semibold uppercase tracking-wider mb-2" style={{ color: '#4a3d28' }}>Key Benefits</p>
+                  <p className="text-[10px] font-bold uppercase tracking-widest mb-2" style={{ color: 'var(--text-muted)' }}>Key Benefits</p>
                   <ul className="space-y-1">
                     {cs.benefits.map((b) => (
-                      <li key={b} className="flex items-center gap-2 text-sm" style={{ color: '#a89070' }}>
-                        <CheckCircle2 className="w-4 h-4 flex-shrink-0" style={{ color: '#c9a84c' }} />
+                      <li key={b} className="flex items-center gap-2 text-sm" style={{ color: 'var(--text-secondary)' }}>
+                        <span
+                          className="w-1.5 h-1.5 rounded-full flex-shrink-0"
+                          style={{ background: 'var(--emerald)', opacity: 0.75 }}
+                        />
                         {b}
                       </li>
                     ))}
@@ -90,9 +117,14 @@ export default function CaseStudies() {
                 </div>
               </div>
 
-              <button className="mt-6 flex items-center gap-1 text-sm font-medium transition-colors group" style={{ color: '#c9a84c' }}>
+              <button
+                className="mt-6 flex items-center gap-1 text-xs font-medium group transition-colors"
+                style={{ color: 'var(--text-muted)' }}
+                onMouseEnter={(e) => ((e.currentTarget as HTMLButtonElement).style.color = 'var(--emerald)')}
+                onMouseLeave={(e) => ((e.currentTarget as HTMLButtonElement).style.color = 'var(--text-muted)')}
+              >
                 Read Full Case Study
-                <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+                <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 transition-transform" />
               </button>
             </motion.div>
           ))}

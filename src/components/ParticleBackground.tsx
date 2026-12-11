@@ -7,6 +7,9 @@ interface Particle {
   size: number; opacity: number;
 }
 
+// Warm cream particles — rgba(248,241,231,…)
+const R = 248, G = 241, B = 231;
+
 export default function ParticleBackground() {
   const canvasRef = useRef<HTMLCanvasElement>(null);
 
@@ -18,21 +21,21 @@ export default function ParticleBackground() {
 
     let animId: number;
     const particles: Particle[] = [];
-    const COUNT = 70;
-    const DIST = 120;
+    const COUNT = 55;
+    const DIST  = 110;
 
     const resize = () => { canvas.width = window.innerWidth; canvas.height = window.innerHeight; };
     resize();
-    window.addEventListener('resize', resize);
+    window.addEventListener('resize', resize, { passive: true });
 
     for (let i = 0; i < COUNT; i++) {
       particles.push({
-        x: Math.random() * canvas.width,
-        y: Math.random() * canvas.height,
-        vx: (Math.random() - 0.5) * 0.35,
-        vy: (Math.random() - 0.5) * 0.35,
-        size: Math.random() * 1.5 + 0.5,
-        opacity: Math.random() * 0.4 + 0.1,
+        x:       Math.random() * canvas.width,
+        y:       Math.random() * canvas.height,
+        vx:      (Math.random() - 0.5) * 0.25,
+        vy:      (Math.random() - 0.5) * 0.25,
+        size:    Math.random() * 1.2 + 0.4,
+        opacity: Math.random() * 0.3 + 0.06,
       });
     }
 
@@ -41,14 +44,13 @@ export default function ParticleBackground() {
 
       for (let i = 0; i < particles.length; i++) {
         for (let j = i + 1; j < particles.length; j++) {
-          const dx = particles[i].x - particles[j].x;
-          const dy = particles[i].y - particles[j].y;
+          const dx   = particles[i].x - particles[j].x;
+          const dy   = particles[i].y - particles[j].y;
           const dist = Math.sqrt(dx * dx + dy * dy);
           if (dist < DIST) {
-            const alpha = (1 - dist / DIST) * 0.12;
             ctx.beginPath();
-            ctx.strokeStyle = `rgba(201, 168, 76, ${alpha})`;
-            ctx.lineWidth = 0.6;
+            ctx.strokeStyle = `rgba(${R},${G},${B},${(1 - dist / DIST) * 0.07})`;
+            ctx.lineWidth   = 0.5;
             ctx.moveTo(particles[i].x, particles[i].y);
             ctx.lineTo(particles[j].x, particles[j].y);
             ctx.stroke();
@@ -59,11 +61,11 @@ export default function ParticleBackground() {
       particles.forEach((p) => {
         ctx.beginPath();
         ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
-        ctx.fillStyle = `rgba(201, 168, 76, ${p.opacity})`;
+        ctx.fillStyle = `rgba(${R},${G},${B},${p.opacity})`;
         ctx.fill();
         p.x += p.vx;
         p.y += p.vy;
-        if (p.x < 0 || p.x > canvas.width) p.vx *= -1;
+        if (p.x < 0 || p.x > canvas.width)  p.vx *= -1;
         if (p.y < 0 || p.y > canvas.height) p.vy *= -1;
       });
 
@@ -74,5 +76,12 @@ export default function ParticleBackground() {
     return () => { cancelAnimationFrame(animId); window.removeEventListener('resize', resize); };
   }, []);
 
-  return <canvas ref={canvasRef} className="absolute inset-0 w-full h-full pointer-events-none" style={{ opacity: 0.7 }} />;
+  return (
+    <canvas
+      ref={canvasRef}
+      className="absolute inset-0 w-full h-full pointer-events-none"
+      style={{ opacity: 0.5 }}
+      aria-hidden="true"
+    />
+  );
 }

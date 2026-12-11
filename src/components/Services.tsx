@@ -24,87 +24,131 @@ function ServiceCard({ service, index }: { service: typeof services[0]; index: n
     const card = cardRef.current;
     if (!card) return;
     const rect = card.getBoundingClientRect();
-    const x = ((e.clientY - rect.top) / rect.height - 0.5) * 7;
-    const y = -((e.clientX - rect.left) / rect.width - 0.5) * 7;
+    const x = ((e.clientY - rect.top)  / rect.height - 0.5) * 4;
+    const y = -((e.clientX - rect.left) / rect.width  - 0.5) * 4;
     setTilt({ x, y });
   };
 
   return (
     <motion.div
-      ref={cardRef}
-      initial={{ opacity: 0, y: 30 }}
+      initial={{ opacity: 0, y: 20 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true }}
-      transition={{ duration: 0.5, delay: index * 0.06 }}
-      onMouseMove={handleMouseMove}
-      onMouseLeave={() => setTilt({ x: 0, y: 0 })}
-      style={{
-        transform: `perspective(800px) rotateX(${tilt.x}deg) rotateY(${tilt.y}deg)`,
-        background: 'rgba(201,168,76,0.03)',
-        border: '1px solid rgba(201,168,76,0.08)',
-        transition: 'border-color 0.2s, box-shadow 0.2s',
-      }}
-      className="rounded-2xl overflow-hidden hover:shadow-xl group"
-      onMouseEnter={(e) => { (e.currentTarget as HTMLDivElement).style.borderColor = 'rgba(201,168,76,0.25)'; (e.currentTarget as HTMLDivElement).style.boxShadow = '0 8px 32px rgba(201,168,76,0.08)'; }}
-
+      transition={{ duration: 0.5, delay: index * 0.055, ease: [0.22, 1, 0.36, 1] }}
     >
-      <button onClick={() => setOpen(!open)} className="w-full p-6 text-left flex items-start gap-4" aria-expanded={open}>
-        <motion.div
-          whileHover={{ rotate: 10, scale: 1.1 }}
-          className="w-12 h-12 rounded-xl flex items-center justify-center flex-shrink-0"
-          style={{ background: 'linear-gradient(135deg, #c9a84c, #8b6914)', boxShadow: '0 4px 16px rgba(201,168,76,0.2)' }}
+      <div
+        ref={cardRef}
+        onMouseMove={handleMouseMove}
+        onMouseEnter={(e) => {
+          (e.currentTarget as HTMLDivElement).style.borderColor = 'rgba(23,107,82,0.28)';
+          (e.currentTarget as HTMLDivElement).style.boxShadow  = '0 8px 32px rgba(23,107,82,0.10), inset 0 1px 0 rgba(255,255,255,0.9)';
+        }}
+        onMouseLeave={(e) => {
+          setTilt({ x: 0, y: 0 });
+          (e.currentTarget as HTMLDivElement).style.borderColor = 'rgba(23,107,82,0.10)';
+          (e.currentTarget as HTMLDivElement).style.boxShadow  = '0 2px 12px rgba(23,107,82,0.05), inset 0 1px 0 rgba(255,255,255,0.8)';
+        }}
+        className="rounded-2xl overflow-hidden h-full"
+        style={{
+          background: 'rgba(255,255,255,0.68)',
+          backdropFilter: 'blur(20px)',
+          WebkitBackdropFilter: 'blur(20px)',
+          border: '1px solid rgba(23,107,82,0.10)',
+          boxShadow: '0 2px 12px rgba(23,107,82,0.05), inset 0 1px 0 rgba(255,255,255,0.8)',
+          transform: `perspective(900px) rotateX(${tilt.x}deg) rotateY(${tilt.y}deg)`,
+          transition: 'transform 0.18s ease, border-color 0.22s, box-shadow 0.22s',
+        }}
+      >
+        <button
+          onClick={() => setOpen(!open)}
+          className="w-full p-6 text-left flex items-start gap-4"
+          aria-expanded={open}
         >
-          <service.icon className="w-6 h-6 text-black" />
-        </motion.div>
-        <div className="flex-1 min-w-0">
-          <h3 className="text-base font-bold text-white leading-snug group-hover:text-[#f5c842] transition-colors">{service.title}</h3>
-          <p className="text-sm text-[#6b5c40] mt-1">{service.items.length} capabilities</p>
-        </div>
-        <motion.div animate={{ rotate: open ? 180 : 0 }} transition={{ duration: 0.3 }}>
-          <ChevronDown className="w-5 h-5 text-[#6b5c40] mt-1 flex-shrink-0" />
-        </motion.div>
-      </button>
-
-      <AnimatePresence initial={false}>
-        {open && (
-          <motion.div
-            initial={{ height: 0, opacity: 0 }}
-            animate={{ height: 'auto', opacity: 1 }}
-            exit={{ height: 0, opacity: 0 }}
-            transition={{ duration: 0.3, ease: 'easeInOut' }}
-            className="overflow-hidden"
+          <div
+            className="w-11 h-11 rounded-xl flex items-center justify-center flex-shrink-0"
+            style={{
+              background: open ? 'var(--emerald)' : 'rgba(23,107,82,0.08)',
+              border: '1px solid rgba(23,107,82,0.22)',
+              transition: 'background 0.2s',
+            }}
           >
-            <div className="px-6 pb-6">
-              <div className="pt-4 flex flex-wrap gap-2" style={{ borderTop: '1px solid rgba(201,168,76,0.08)' }}>
-                {service.items.map((item, i) => (
-                  <motion.span
-                    key={item}
-                    initial={{ opacity: 0, scale: 0.8 }}
-                    animate={{ opacity: 1, scale: 1 }}
-                    transition={{ delay: i * 0.03 }}
-                    className="px-3 py-1 text-xs rounded-full cursor-default transition-all"
-                    style={{ background: 'rgba(201,168,76,0.06)', border: '1px solid rgba(201,168,76,0.12)', color: '#a89070' }}
-                  >
-                    {item}
-                  </motion.span>
-                ))}
-              </div>
-              <a href="#contact" className="mt-4 flex items-center gap-1 text-xs font-medium transition-colors group" style={{ color: '#c9a84c' }}>
-                Explore this service <ArrowRight className="w-3 h-3 group-hover:translate-x-1 transition-transform" />
-              </a>
-            </div>
+            <service.icon
+              className="w-5 h-5"
+              style={{ color: open ? '#ffffff' : 'var(--emerald)' }}
+            />
+          </div>
+          <div className="flex-1 min-w-0">
+            <h3 className="text-sm font-semibold leading-snug" style={{ color: 'var(--deep-forest)' }}>
+              {service.title}
+            </h3>
+            <p className="text-xs mt-1" style={{ color: 'var(--text-muted)' }}>{service.items.length} capabilities</p>
+          </div>
+          <motion.div animate={{ rotate: open ? 180 : 0 }} transition={{ duration: 0.25 }}>
+            <ChevronDown className="w-4 h-4 mt-0.5 flex-shrink-0" style={{ color: 'var(--text-muted)' }} />
           </motion.div>
-        )}
-      </AnimatePresence>
+        </button>
+
+        <AnimatePresence initial={false}>
+          {open && (
+            <motion.div
+              initial={{ height: 0, opacity: 0 }}
+              animate={{ height: 'auto', opacity: 1 }}
+              exit={{ height: 0, opacity: 0 }}
+              transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
+              className="overflow-hidden"
+            >
+              <div className="px-6 pb-6">
+                <div className="pt-4 flex flex-wrap gap-2" style={{ borderTop: '1px solid rgba(23,107,82,0.10)' }}>
+                  {service.items.map((item, i) => (
+                    <motion.span
+                      key={item}
+                      initial={{ opacity: 0, scale: 0.88 }}
+                      animate={{ opacity: 1, scale: 1 }}
+                      transition={{ delay: i * 0.025 }}
+                      className="px-2.5 py-1 text-xs rounded-full"
+                      style={{
+                        background: 'rgba(23,107,82,0.07)',
+                        border: '1px solid rgba(23,107,82,0.16)',
+                        color: 'var(--text-secondary)',
+                      }}
+                    >
+                      {item}
+                    </motion.span>
+                  ))}
+                </div>
+                <a
+                  href="#contact"
+                  className="mt-4 flex items-center gap-1 text-xs font-medium group transition-colors"
+                  style={{ color: 'var(--text-muted)' }}
+                  onMouseEnter={(e) => ((e.currentTarget as HTMLAnchorElement).style.color = 'var(--emerald)')}
+                  onMouseLeave={(e) => ((e.currentTarget as HTMLAnchorElement).style.color = 'var(--text-muted)')}
+                >
+                  Explore this service
+                  <ArrowRight className="w-3 h-3 group-hover:translate-x-0.5 transition-transform" />
+                </a>
+              </div>
+            </motion.div>
+          )}
+        </AnimatePresence>
+      </div>
     </motion.div>
   );
 }
 
 export default function Services() {
   return (
-    <SectionWrapper id="services" className="py-24 px-4 sm:px-6 lg:px-8" style={{ background: '#080808' }}>
+    <SectionWrapper
+      id="services"
+      className="py-24 px-4 sm:px-6 lg:px-8"
+      style={{ background: 'var(--surface-base)' }}
+    >
       <div className="max-w-7xl mx-auto">
-        <SectionHeader tag="Our Services" title="End-to-End Digital " highlight="Transformation" subtitle="Comprehensive technology services designed to accelerate your digital journey and deliver measurable business outcomes." />
+        <SectionHeader
+          tag="Our Services"
+          title="End-to-End Digital "
+          highlight="Transformation"
+          subtitle="Comprehensive technology services designed to accelerate your digital journey and deliver measurable business outcomes."
+        />
         <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
           {services.map((service, i) => (
             <ServiceCard key={service.title} service={service} index={i} />
