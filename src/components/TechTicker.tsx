@@ -11,26 +11,40 @@ export default function TechTicker() {
   const doubled = [...techs, ...techs];
 
   return (
-    <div className="relative overflow-hidden py-7" style={{ background: '#0a0a08', borderTop: '1px solid rgba(201,168,76,0.1)', borderBottom: '1px solid rgba(201,168,76,0.1)' }}>
-      <div className="absolute left-0 top-0 bottom-0 w-24 z-10 pointer-events-none" style={{ background: 'linear-gradient(to right, #0a0a08, transparent)' }} />
-      <div className="absolute right-0 top-0 bottom-0 w-24 z-10 pointer-events-none" style={{ background: 'linear-gradient(to left, #0a0a08, transparent)' }} />
+    <div
+      className="relative overflow-hidden py-5"
+      style={{
+        background: 'rgba(255,255,255,0.60)',
+        backdropFilter: 'blur(12px)',
+        WebkitBackdropFilter: 'blur(12px)',
+        borderTop:    '1px solid rgba(23,107,82,0.10)',
+        borderBottom: '1px solid rgba(23,107,82,0.10)',
+      }}
+    >
+      <div className="absolute left-0 top-0 bottom-0 w-20 z-10 pointer-events-none"
+           style={{ background: 'linear-gradient(to right, rgba(255,255,255,0.9), transparent)' }} />
+      <div className="absolute right-0 top-0 bottom-0 w-20 z-10 pointer-events-none"
+           style={{ background: 'linear-gradient(to left, rgba(255,255,255,0.9), transparent)' }} />
 
       <motion.div
-        className="flex gap-5 w-max"
+        className="flex gap-3 w-max"
         animate={{ x: ['0%', '-50%'] }}
-        transition={{ duration: 28, repeat: Infinity, ease: 'linear' }}
+        transition={{ duration: 36, repeat: Infinity, ease: 'linear' }}
       >
         {doubled.map((tech, i) => (
           <div
             key={i}
-            className="flex items-center gap-2 px-5 py-2 rounded-full text-sm font-medium whitespace-nowrap cursor-default transition-colors"
+            className="flex items-center gap-2 px-4 py-1.5 rounded-full text-xs font-medium whitespace-nowrap"
             style={{
-              background: 'rgba(201,168,76,0.05)',
-              border: '1px solid rgba(201,168,76,0.12)',
-              color: '#8b7040',
+              background: 'rgba(255,255,255,0.75)',
+              border:     '1px solid rgba(23,107,82,0.14)',
+              color:      'var(--text-secondary)',
             }}
           >
-            <span className="w-1.5 h-1.5 rounded-full" style={{ background: '#c9a84c', opacity: 0.7 }} />
+            <span style={{
+              width: '4px', height: '4px', borderRadius: '50%',
+              background: 'var(--emerald)', opacity: 0.7, flexShrink: 0,
+            }} />
             {tech}
           </div>
         ))}

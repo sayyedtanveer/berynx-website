@@ -187,7 +187,8 @@ export default function MedTrackModules() {
 
         {/* Section Header */}
         <div className="text-center max-w-3xl mx-auto mb-16">
-          <span className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-bold uppercase tracking-wider text-blue-700 bg-blue-100/80 border border-blue-200 mb-4 shadow-sm">
+          <span className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-bold uppercase tracking-wider mb-4 shadow-sm"
+                style={{ color:'#1d4ed8', background:'rgba(219,234,254,0.8)', border:'1px solid #bfdbfe' }}>
             <Layers className="w-3.5 h-3.5" />
             Complete ERP Functional Scope
           </span>
